@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>专家团队 · 时科生物科技</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  /* Chinese-specific font overrides */
+  html, body { font-family: 'Noto Serif SC', 'Fraunces', serif; }
+  .eyebrow, .nav-links, .lang, .ctrl-btn, .footer-col h4, .footer-bottom, .canvas-label, .btn {
+    font-family: 'JetBrains Mono', 'Noto Sans SC', sans-serif !important;
+  }
+  h1, h2, h3, h4, .card h3, .logo span, .stat .num {
+    font-family: 'Noto Serif SC', 'Fraunces', serif;
+  }
+  /* Chinese text should not italicize; replace em style */
+  em { font-style: normal; color: var(--accent); font-weight: 500; }
+</style>
+<style>
+      .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+      .team-card { background: var(--bg-card); border: 1px solid var(--line); padding: 24px; transition: all 0.3s ease; }
+      .team-card:hover { border-color: var(--accent); }
+      .team-portrait { aspect-ratio: 1; margin-bottom: 20px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+      .team-portrait img { width:100%;height:100%;object-fit:cover;filter:grayscale(0.15); }
+      .team-card h3 { font-weight: 500; font-size: 19px; margin-bottom: 4px; }
+      .team-card .role { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+      .team-card p { font-size: 13px; line-height: 1.7; color: var(--ink-dim); }
+      @media (max-width: 960px) { .team-grid { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 600px) { .team-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body data-nav="technology">
+
+<nav class="site-nav">
+  <a href="../index.html" class="logo">
+    <div class="logo-mark"></div>
+    <span>SEEK</span>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <div class="nav-item" data-page="solution">
+      <a href="../solution/epc.html">解决方案</a>
+      <div class="nav-dropdown">
+        <a href="../solution/epc.html">循环经济EPC服务</a>
+        <a href="../solution/carbon.html">碳交易服务</a>
+        <a href="../solution/pyrolysis.html">SEEK智能热解成套装备</a>
+        <a href="../solution/fertilizer.html">SEEK智能肥料成套装备</a>
+        <a href="../solution/nutrition.html">植物营养</a>
+        <a href="../solution/soil.html">土壤改良与修复</a>
+      </div>
+    </div>
+    <div class="nav-item active" data-page="technology">
+      <a href="../technology/team.html">技术创新</a>
+      <div class="nav-dropdown">
+        <a href="../technology/team.html">专家团队</a>
+        <a href="../technology/honors.html">荣誉资质</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="about">
+      <a href="../about/index.html">走进时科</a>
+    </div>
+    <div class="nav-item" data-page="news">
+      <a href="../news/index.html">新闻中心</a>
+      <div class="nav-dropdown">
+        <a href="../news/company.html">集团新闻</a>
+        <a href="../news/industry.html">行业资讯</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="responsibility">
+      <a href="../responsibility/sustainability.html">社会责任</a>
+      <div class="nav-dropdown">
+        <a href="../responsibility/sustainability.html">可持续发展</a>
+        <a href="../responsibility/community.html">社会公益</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="contact">
+      <a href="../contact/index.html">联系我们</a>
+    </div>
+  </div>
+  <div class="lang"><a href="../../technology/team.html" style="color:var(--ink-dim); text-decoration:none;">EN</a> · <span class="on">中文</span></div>
+  <button class="nav-toggle" id="nav-toggle">菜单</button>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow">技术创新 · 团队</div>
+    <h1 class="page-title">十四年的<em>循环经济</em>工程积淀</h1>
+    <p class="page-lede">时科技术领导层融合学术研究、工业工程及一线项目交付经验。团队覆盖热解化学、农业科学、机械工程及可持续发展政策。</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">领导层</div>
+      <h2>一个<em>多学科</em>的技术核心</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-portrait"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt=""></div>
+        <h3>[专家 1]</h3>
+        <div class="role">首席科学家</div>
+        <p>热解化学与热工艺工程。在工业炭化系统领域拥有 20 年以上经验。</p>
+      </div>
+      <div class="team-card">
+        <div class="team-portrait"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt=""></div>
+        <h3>[专家 2]</h3>
+        <div class="role">总工程师</div>
+        <p>机械系统设计与生产运营。主导 SPS 与 FPS 装备产品线的开发。</p>
+      </div>
+      <div class="team-card">
+        <div class="team-portrait"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" alt=""></div>
+        <h3>[专家 3]</h3>
+        <div class="role">农艺总监</div>
+        <p>土壤科学与作物营养。与中国农业大学及区域农科院开展合作研究。</p>
+      </div>
+      <div class="team-card">
+        <div class="team-portrait"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80" alt=""></div>
+        <h3>[专家 4]</h3>
+        <div class="role">可持续发展负责人</div>
+        <p>碳方法学、MRV 体系建设，参与国内外多项循环经济政策对接工作。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">研发能力</div>
+      <h2><em>创新</em>发生的地方</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="idx">01 / 特性</div>
+        <h3>金山研发基地</h3>
+        <p>全尺寸中试工厂，配备现场热解、造粒及分析实验室，支持持续产品开发。</p>
+      </div>
+      <div class="card">
+        <div class="idx">02 / 特性</div>
+        <h3>产学研合作</h3>
+        <p>与中国农业大学、上海交通大学、同济大学建立活跃的科研合作。</p>
+      </div>
+      <div class="card">
+        <div class="idx">03 / 特性</div>
+        <h3>国际交流</h3>
+        <p>与东南亚合作伙伴建立技术交流项目，在全球循环经济论坛持续发声。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="text-align: center; background: var(--bg-2);">
+  <div class="section-inner">
+    <h2 style="font-weight: 300; font-size: clamp(28px, 3.5vw, 44px); line-height: 1.15; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto;">想深入了解我们的技术？</h2>
+    <p style="color: var(--ink-dim); max-width: 520px; margin: 0 auto 32px; font-size: 15px; line-height: 1.6;">热解、土壤科学及碳方法学领域的学术与产业合作者，我们欢迎接洽。</p>
+    <a href="../contact/cooperation.html" class="btn primary">提出合作 <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="logo" style="margin-bottom: 20px;">
+        <div class="logo-mark"></div>
+        <span>时科 SEEK</span>
+      </div>
+      <p>循环经济服务商。自2011年起，致力于以新技术、新装备、新产品、新模式推动循环经济产业化，服务农业高质量绿色发展。</p>
+      <p style="margin-top: 16px; color: var(--ink-soft); font-size: 12px;">
+        公司总部：上海市闵行区向阳路1289号C幢3F
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>解决方案</h4>
+      <ul>
+        <li><a href="../solution/epc.html">循环经济EPC服务</a></li>
+        <li><a href="../solution/pyrolysis.html">SEEK智能热解成套装备</a></li>
+        <li><a href="../solution/fertilizer.html">SEEK智能肥料成套装备</a></li>
+        <li><a href="../solution/soil.html">土壤改良与修复</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>公司</h4>
+      <ul>
+        <li><a href="../about/index.html">走进时科</a></li>
+        <li><a href="../technology/team.html">专家团队</a></li>
+        <li><a href="../news/index.html">新闻中心</a></li>
+        <li><a href="../responsibility/sustainability.html">可持续发展</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>联系我们</h4>
+      <ul>
+        <li><a href="tel:4009937600">400-993-7600</a></li>
+        <li><a href="mailto:info@seeksino.com">info@seeksino.com</a></li>
+        <li><a href="../contact/cooperation.html">项目合作</a></li>
+        <li><a href="../contact/faq.html">Q&amp;A</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2019-2026 时科生物科技（上海）有限公司</div>
+    <div class="mark">● 循环经济服务商</div>
+  </div>
+</footer>
+
+<script src="../../assets/site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>时科生物科技 · 循环经济服务商</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  html, body { font-family: 'Noto Serif SC', 'Fraunces', serif; }
+  .eyebrow, .nav-links, .lang, .ctrl-btn, .footer-col h4, .footer-bottom, .canvas-label, .btn, .stat .label, .sol-card .idx, .sol-card .link, .case-card .tag, .partners {
+    font-family: 'JetBrains Mono', 'Noto Sans SC', sans-serif !important;
+  }
+  h1, h2, h3, h4, .card h3, .logo span, .stat .num, .sol-card h3, .case-card h4 {
+    font-family: 'Noto Serif SC', 'Fraunces', serif;
+  }
+  em { font-style: normal; color: var(--accent); font-weight: 500; }
+
+  .hero { min-height: 100vh; padding: 120px var(--pad-x) 40px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: center; position: relative; max-width: var(--max-w); margin: 0 auto; }
+  .hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%); pointer-events: none; opacity: 0.5; }
+  .hero-copy { position: relative; z-index: 2; max-width: 520px; }
+  .hero h1 { font-weight: 300; font-size: clamp(42px, 5.2vw, 76px); line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 28px; }
+  .hero .lede { font-size: 17px; line-height: 1.8; color: var(--ink-dim); margin-bottom: 40px; max-width: 460px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-top: 32px; border-top: 1px solid var(--line-strong); }
+  .stat .num { font-weight: 400; font-size: 36px; letter-spacing: -0.02em; color: var(--ink); }
+  .stat .num sup { font-size: 14px; color: var(--accent); margin-left: 2px; vertical-align: top; top: 8px; position: relative; }
+  .stat .label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-dim); margin-top: 6px; }
+  .canvas-wrap { position: relative; z-index: 2; aspect-ratio: 1.1 / 1; border-radius: 2px; background: linear-gradient(135deg, rgba(154, 230, 110, 0.03), rgba(242, 169, 60, 0.02)); border: 1px solid var(--line-strong); overflow: hidden; }
+  #scene { width: 100%; height: 100%; display: block; cursor: grab; }
+  #scene:active { cursor: grabbing; }
+  .canvas-label { position: absolute; top: 20px; left: 20px; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-dim); display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+  .canvas-label .live { color: var(--accent); display: flex; align-items: center; gap: 6px; }
+  .canvas-label .live::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .canvas-ctrls { position: absolute; bottom: 20px; right: 20px; display: flex; gap: 10px; }
+  .ctrl-btn { background: rgba(10, 15, 13, 0.7); backdrop-filter: blur(8px); border: 1px solid var(--line-strong); color: var(--ink-dim); padding: 9px 14px; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: all 0.25s ease; }
+  .ctrl-btn:hover { color: var(--ink); border-color: var(--accent); }
+  .ctrl-btn.on { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+  .partners { padding: 40px var(--pad-x); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 50px; overflow: hidden; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft); }
+  .partners span.label { color: var(--accent); flex-shrink: 0; }
+  .partners .track { display: flex; gap: 60px; }
+  .partners .track span { flex-shrink: 0; }
+  .solution-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line-strong); border: 1px solid var(--line-strong); }
+  .sol-card { background: var(--bg); padding: 40px; min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; transition: background 0.3s ease; position: relative; overflow: hidden; }
+  .sol-card:hover { background: var(--bg-card); }
+  .sol-card::after { content: ''; position: absolute; top: 0; right: 0; width: 100px; height: 100px; background: radial-gradient(circle at top right, rgba(154, 230, 110, 0.15), transparent 70%); opacity: 0; transition: opacity 0.3s ease; }
+  .sol-card:hover::after { opacity: 1; }
+  .sol-card .idx { font-size: 11px; letter-spacing: 0.15em; color: var(--accent); }
+  .sol-card h3 { font-weight: 400; font-size: 28px; line-height: 1.3; margin: 16px 0 12px; letter-spacing: -0.01em; }
+  .sol-card p { font-size: 14px; line-height: 1.7; color: var(--ink-dim); }
+  .sol-card .link { margin-top: 24px; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-dim); transition: color 0.3s ease; }
+  .sol-card:hover .link { color: var(--accent); }
+  .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .case-card { background: var(--bg-card); border: 1px solid var(--line); overflow: hidden; transition: all 0.3s ease; }
+  .case-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .case-card .img { aspect-ratio: 4 / 3; position: relative; background: var(--bg-card); }
+  .case-card .body { padding: 24px; }
+  .case-card .tag { font-size: 10px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 12px; }
+  .case-card h4 { font-weight: 500; font-size: 20px; margin-bottom: 10px; }
+  .case-card p { font-size: 13px; line-height: 1.7; color: var(--ink-dim); }
+  .cta-band { padding: 100px var(--pad-x); text-align: center; background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%); border-bottom: 1px solid var(--line); }
+  .cta-band h2 { font-weight: 300; font-size: clamp(32px, 4.5vw, 56px); line-height: 1.2; letter-spacing: -0.01em; max-width: 900px; margin: 0 auto 20px; }
+  .cta-band p { color: var(--ink-dim); max-width: 560px; margin: 0 auto 36px; font-size: 16px; line-height: 1.7; }
+  @media (max-width: 960px) { .hero { grid-template-columns: 1fr; padding-top: 100px; } .canvas-wrap { aspect-ratio: 1 / 1; } .solution-grid, .cases-grid { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(3, 1fr); gap: 12px; } .stat .num { font-size: 26px; } }
+</style>
+</head>
+<body data-nav="">
+
+<nav class="site-nav">
+  <a href="index.html" class="logo">
+    <div class="logo-mark"></div>
+    <span>SEEK</span>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <div class="nav-item" data-page="solution">
+      <a href="solution/epc.html">解决方案</a>
+      <div class="nav-dropdown">
+        <a href="solution/epc.html">循环经济EPC服务</a>
+        <a href="solution/carbon.html">碳交易服务</a>
+        <a href="solution/pyrolysis.html">SEEK智能热解成套装备</a>
+        <a href="solution/fertilizer.html">SEEK智能肥料成套装备</a>
+        <a href="solution/nutrition.html">植物营养</a>
+        <a href="solution/soil.html">土壤改良与修复</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="technology">
+      <a href="technology/team.html">技术创新</a>
+      <div class="nav-dropdown">
+        <a href="technology/team.html">专家团队</a>
+        <a href="technology/honors.html">荣誉资质</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="about">
+      <a href="about/index.html">走进时科</a>
+    </div>
+    <div class="nav-item" data-page="news">
+      <a href="news/index.html">新闻中心</a>
+      <div class="nav-dropdown">
+        <a href="news/company.html">集团新闻</a>
+        <a href="news/industry.html">行业资讯</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="responsibility">
+      <a href="responsibility/sustainability.html">社会责任</a>
+      <div class="nav-dropdown">
+        <a href="responsibility/sustainability.html">可持续发展</a>
+        <a href="responsibility/community.html">社会公益</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="contact">
+      <a href="contact/index.html">联系我们</a>
+    </div>
+  </div>
+  <div class="lang"><a href="../index.html" style="color:var(--ink-dim); text-decoration:none;">EN</a> · <span class="on">中文</span></div>
+  <button class="nav-toggle" id="nav-toggle">菜单</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">循环经济 · 自 2011 年</div>
+    <h1>将有机废弃物<em>转化为价值</em>，以工业化规模。</h1>
+    <p class="lede">
+      时科生物科技是国家高新技术企业，企业定位于"循环经济服务商"——从智能热解、肥料生产到土壤改良修复，推动循环经济产业化。
+    </p>
+    <div class="stats">
+      <div class="stat"><div class="num">60<sup>项+</sup></div><div class="label">专利技术</div></div>
+      <div class="stat"><div class="num">10<sup>年+</sup></div><div class="label">设备制造</div></div>
+      <div class="stat"><div class="num">3000<sup>个+</sup></div><div class="label">客户选择</div></div>
+    </div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="scene"></canvas>
+    <div class="canvas-label">
+      <div class="live">实时渲染</div>
+      <div>模型 · SPS-3000</div>
+      <div>拖拽旋转 · 滚轮缩放</div>
+    </div>
+    <div class="canvas-ctrls">
+      <button class="ctrl-btn on" data-ctrl="rotate" data-target="scene">自动旋转</button>
+      <button class="ctrl-btn" data-ctrl="reset" data-target="scene">重置视角</button>
+    </div>
+  </div>
+</section>
+
+<section class="partners">
+  <span class="label">合作伙伴 · </span>
+  <div class="track">
+    <span>上海金山政府</span>
+    <span>贵州烟草公司</span>
+    <span>越南EPC项目</span>
+    <span>国家农业部</span>
+    <span>100+ 地方政府</span>
+    <span>3000+ 企业</span>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">解决方案</div>
+      <h2>面向<em>循环经济</em>的全生命周期服务</h2>
+      <p>从规划设计、工程建设到运营托管——时科为政府、企业等合作伙伴提供每个阶段的一体化解决方案。</p>
+    </div>
+    <div class="solution-grid">
+      <a href="solution/epc.html" class="sol-card">
+        <div>
+          <div class="idx">01 / 服务</div>
+          <h3>循环经济 EPC 服务</h3>
+          <p>面向政府、企业、农业合作伙伴，提供从规划设计、工程建设到运营托管的端到端全生命周期服务。</p>
+        </div>
+        <div class="link">了解更多 →</div>
+      </a>
+      <a href="solution/pyrolysis.html" class="sol-card">
+        <div>
+          <div class="idx">02 / 装备</div>
+          <h3>SEEK智能热解成套装备</h3>
+          <p>自研节能热解炭化技术。零焦油、零废液、能耗降低 40%，根治行业痛点。</p>
+        </div>
+        <div class="link">了解更多 →</div>
+      </a>
+      <a href="solution/fertilizer.html" class="sol-card">
+        <div>
+          <div class="idx">03 / 装备</div>
+          <h3>SEEK智能肥料成套装备</h3>
+          <p>自动化生产线将生物炭输出转化为大规模农业所需的高性能有机肥料。</p>
+        </div>
+        <div class="link">了解更多 →</div>
+      </a>
+      <a href="solution/carbon.html" class="sol-card">
+        <div>
+          <div class="idx">04 / 服务</div>
+          <h3>碳交易服务</h3>
+          <p>为循环经济项目提供碳方法学、MRV、认证及市场准入支持，覆盖合规与自愿碳市场。</p>
+        </div>
+        <div class="link">了解更多 →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">经典案例</div>
+      <h2>真实项目，<em>可衡量的</em>成效</h2>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card">
+        <div class="img"><img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1200&q=80" alt="金山" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"></div>
+        <div class="body">
+          <div class="tag">国内 · EPC</div>
+          <h4>上海金山农业循环经济项目</h4>
+          <p>政企共建 90 亩基地，年处置农废 10 万吨，产肥 5 万吨。国内"资源循环、固碳减排"引领性示范基地。</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="img"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80" alt="贵州" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"></div>
+        <div class="body">
+          <div class="tag">国内 · BOT</div>
+          <h4>贵州烟草循环经济 BOT 项目</h4>
+          <p>政企共建 50 亩基地，年处理烟秆 60 万吨，产肥 30 万吨。改良烟田 100 万亩次，带动增收约 6 亿元。</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="img"><img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=1200&q=80" alt="越南" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"></div>
+        <div class="body">
+          <div class="tag">国际 · EPC</div>
+          <h4>越南循环经济 EPC 项目</h4>
+          <p>东南亚首例，时科提供全产业链服务。年处理废料 10 万吨，产肥 5 万吨。东南亚有机废弃物资源化利用标杆。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <h2>资源循环 · 高值利用<br>减污降碳 · <em>绿色发展</em></h2>
+  <p>联系我们，共同探讨时科如何帮助您的组织释放有机废弃物资源化利用的全部潜力。</p>
+  <a href="contact/index.html" class="btn primary">立即联系 <span class="arrow">→</span></a>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="logo" style="margin-bottom: 20px;">
+        <div class="logo-mark"></div>
+        <span>时科 SEEK</span>
+      </div>
+      <p>循环经济服务商。自2011年起，致力于以新技术、新装备、新产品、新模式推动循环经济产业化，服务农业高质量绿色发展。</p>
+      <p style="margin-top: 16px; color: var(--ink-soft); font-size: 12px;">
+        公司总部：上海市闵行区向阳路1289号C幢3F
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>解决方案</h4>
+      <ul>
+        <li><a href="solution/epc.html">循环经济EPC服务</a></li>
+        <li><a href="solution/pyrolysis.html">SEEK智能热解成套装备</a></li>
+        <li><a href="solution/fertilizer.html">SEEK智能肥料成套装备</a></li>
+        <li><a href="solution/soil.html">土壤改良与修复</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>公司</h4>
+      <ul>
+        <li><a href="about/index.html">走进时科</a></li>
+        <li><a href="technology/team.html">专家团队</a></li>
+        <li><a href="news/index.html">新闻中心</a></li>
+        <li><a href="responsibility/sustainability.html">可持续发展</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>联系我们</h4>
+      <ul>
+        <li><a href="tel:4009937600">400-993-7600</a></li>
+        <li><a href="mailto:info@seeksino.com">info@seeksino.com</a></li>
+        <li><a href="contact/cooperation.html">项目合作</a></li>
+        <li><a href="contact/faq.html">Q&amp;A</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2019-2026 时科生物科技（上海）有限公司</div>
+    <div class="mark">● 循环经济服务商</div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script type="module">
+  import SEEK3D from '../assets/models.js';
+  SEEK3D.init('scene', 'pyrolysis');
+</script>
+
+</body>
+</html>

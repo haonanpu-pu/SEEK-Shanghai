@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>行业资讯 · 时科生物科技</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  /* Chinese-specific font overrides */
+  html, body { font-family: 'Noto Serif SC', 'Fraunces', serif; }
+  .eyebrow, .nav-links, .lang, .ctrl-btn, .footer-col h4, .footer-bottom, .canvas-label, .btn {
+    font-family: 'JetBrains Mono', 'Noto Sans SC', sans-serif !important;
+  }
+  h1, h2, h3, h4, .card h3, .logo span, .stat .num {
+    font-family: 'Noto Serif SC', 'Fraunces', serif;
+  }
+  /* Chinese text should not italicize; replace em style */
+  em { font-style: normal; color: var(--accent); font-weight: 500; }
+</style>
+<style>
+  .news-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+  .news-card { background: var(--bg-card); border: 1px solid var(--line); overflow: hidden; transition: all 0.3s ease; display: flex; flex-direction: column; }
+  .news-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .news-card .img { aspect-ratio: 16 / 10; position: relative; background: var(--bg-card); }
+  .news-card .body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+  .news-card .meta { display: flex; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; }
+  .news-card .meta .tag { color: var(--accent); }
+  .news-card .meta .date { color: var(--ink-soft); }
+  .news-card h3 { font-weight: 500; font-size: 19px; line-height: 1.5; margin-bottom: 10px; }
+  .news-card p { font-size: 13px; line-height: 1.7; color: var(--ink-dim); flex: 1; }
+  .news-filters { display: flex; gap: 12px; margin-bottom: 40px; }
+  .news-filter { padding: 8px 16px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid var(--line-strong); color: var(--ink-dim); background: transparent; cursor: pointer; transition: all 0.25s; text-decoration: none; }
+  .news-filter.on, .news-filter:hover { border-color: var(--accent); color: var(--accent); }
+  @media (max-width: 960px) { .news-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-nav="news">
+
+<nav class="site-nav">
+  <a href="../index.html" class="logo">
+    <div class="logo-mark"></div>
+    <span>SEEK</span>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <div class="nav-item" data-page="solution">
+      <a href="../solution/epc.html">解决方案</a>
+      <div class="nav-dropdown">
+        <a href="../solution/epc.html">循环经济EPC服务</a>
+        <a href="../solution/carbon.html">碳交易服务</a>
+        <a href="../solution/pyrolysis.html">SEEK智能热解成套装备</a>
+        <a href="../solution/fertilizer.html">SEEK智能肥料成套装备</a>
+        <a href="../solution/nutrition.html">植物营养</a>
+        <a href="../solution/soil.html">土壤改良与修复</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="technology">
+      <a href="../technology/team.html">技术创新</a>
+      <div class="nav-dropdown">
+        <a href="../technology/team.html">专家团队</a>
+        <a href="../technology/honors.html">荣誉资质</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="about">
+      <a href="../about/index.html">走进时科</a>
+    </div>
+    <div class="nav-item active" data-page="news">
+      <a href="../news/index.html">新闻中心</a>
+      <div class="nav-dropdown">
+        <a href="../news/company.html">集团新闻</a>
+        <a href="../news/industry.html">行业资讯</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="responsibility">
+      <a href="../responsibility/sustainability.html">社会责任</a>
+      <div class="nav-dropdown">
+        <a href="../responsibility/sustainability.html">可持续发展</a>
+        <a href="../responsibility/community.html">社会公益</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="contact">
+      <a href="../contact/index.html">联系我们</a>
+    </div>
+  </div>
+  <div class="lang"><a href="../../news/industry.html" style="color:var(--ink-dim); text-decoration:none;">EN</a> · <span class="on">中文</span></div>
+  <button class="nav-toggle" id="nav-toggle">菜单</button>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow">新闻 · 行业</div>
+    <h1 class="page-title"><em>循环经济</em>行业观察</h1>
+    <p class="page-lede">政策解读、市场评论及时科团队的研究笔记，聚焦我们所服务的行业。</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="news-filters">
+      <a class="news-filter" href="index.html">全部</a>
+      <a class="news-filter" href="company.html">集团新闻</a>
+      <a class="news-filter on" href="industry.html">行业资讯</a>
+    </div>
+    <div class="news-grid"><a class="news-card" href="#">
+      <div class="img"><img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=1200&q=80" alt="" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"></div>
+      <div class="body">
+        <div class="meta"><span class="tag">行业资讯</span><span class="date">2026.02</span></div>
+        <h3>中国 CCER 重启：循环经济项目需要关注什么</h3>
+        <p>解读 CCER 机制重启、适用方法学及对生物炭与肥料项目的影响。</p>
+      </div>
+    </a><a class="news-card" href="#">
+      <div class="img"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80" alt="" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"></div>
+      <div class="body">
+        <div class="meta"><span class="tag">行业资讯</span><span class="date">2025.12</span></div>
+        <h3>IPCC 最新工作组报告确认生物炭为气候解决方案</h3>
+        <p>国际气候科学日益重视生物炭作为可规模化负排放技术的价值。</p>
+      </div>
+    </a><a class="news-card" href="#">
+      <div class="img"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&w=1200&q=80" alt="" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"></div>
+      <div class="body">
+        <div class="meta"><span class="tag">行业资讯</span><span class="date">2025.10</span></div>
+        <h3>欧盟 CBAM：亚洲农产品出口的影响</h3>
+        <p>欧盟碳边境调节机制为亚洲低碳农业生产创造新机遇。</p>
+      </div>
+    </a></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="logo" style="margin-bottom: 20px;">
+        <div class="logo-mark"></div>
+        <span>时科 SEEK</span>
+      </div>
+      <p>循环经济服务商。自2011年起，致力于以新技术、新装备、新产品、新模式推动循环经济产业化，服务农业高质量绿色发展。</p>
+      <p style="margin-top: 16px; color: var(--ink-soft); font-size: 12px;">
+        公司总部：上海市闵行区向阳路1289号C幢3F
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>解决方案</h4>
+      <ul>
+        <li><a href="../solution/epc.html">循环经济EPC服务</a></li>
+        <li><a href="../solution/pyrolysis.html">SEEK智能热解成套装备</a></li>
+        <li><a href="../solution/fertilizer.html">SEEK智能肥料成套装备</a></li>
+        <li><a href="../solution/soil.html">土壤改良与修复</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>公司</h4>
+      <ul>
+        <li><a href="../about/index.html">走进时科</a></li>
+        <li><a href="../technology/team.html">专家团队</a></li>
+        <li><a href="../news/index.html">新闻中心</a></li>
+        <li><a href="../responsibility/sustainability.html">可持续发展</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>联系我们</h4>
+      <ul>
+        <li><a href="tel:4009937600">400-993-7600</a></li>
+        <li><a href="mailto:info@seeksino.com">info@seeksino.com</a></li>
+        <li><a href="../contact/cooperation.html">项目合作</a></li>
+        <li><a href="../contact/faq.html">Q&amp;A</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2019-2026 时科生物科技（上海）有限公司</div>
+    <div class="mark">● 循环经济服务商</div>
+  </div>
+</footer>
+
+<script src="../../assets/site.js"></script>
+
+</body>
+</html>

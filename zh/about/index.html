@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>走进时科 · 时科生物科技</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  /* Chinese-specific font overrides */
+  html, body { font-family: 'Noto Serif SC', 'Fraunces', serif; }
+  .eyebrow, .nav-links, .lang, .ctrl-btn, .footer-col h4, .footer-bottom, .canvas-label, .btn {
+    font-family: 'JetBrains Mono', 'Noto Sans SC', sans-serif !important;
+  }
+  h1, h2, h3, h4, .card h3, .logo span, .stat .num {
+    font-family: 'Noto Serif SC', 'Fraunces', serif;
+  }
+  /* Chinese text should not italicize; replace em style */
+  em { font-style: normal; color: var(--accent); font-weight: 500; }
+</style>
+<style>
+      .timeline { display: flex; flex-direction: column; gap: 0; }
+      .timeline-item { display: grid; grid-template-columns: 120px 1fr; gap: 40px; padding: 32px 0; border-bottom: 1px solid var(--line); }
+      .timeline-item .year { font-weight: 300; font-size: 42px; color: var(--accent); letter-spacing: -0.02em; }
+      .timeline-item h3 { font-weight: 500; font-size: 22px; margin-bottom: 10px; }
+      .timeline-item p { color: var(--ink-dim); line-height: 1.8; font-size: 15px; }
+      @media (max-width: 600px) { .timeline-item { grid-template-columns: 1fr; gap: 8px; } .timeline-item .year { font-size: 32px; } }
+    </style>
+</head>
+<body data-nav="about">
+
+<nav class="site-nav">
+  <a href="../index.html" class="logo">
+    <div class="logo-mark"></div>
+    <span>SEEK</span>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <div class="nav-item" data-page="solution">
+      <a href="../solution/epc.html">解决方案</a>
+      <div class="nav-dropdown">
+        <a href="../solution/epc.html">循环经济EPC服务</a>
+        <a href="../solution/carbon.html">碳交易服务</a>
+        <a href="../solution/pyrolysis.html">SEEK智能热解成套装备</a>
+        <a href="../solution/fertilizer.html">SEEK智能肥料成套装备</a>
+        <a href="../solution/nutrition.html">植物营养</a>
+        <a href="../solution/soil.html">土壤改良与修复</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="technology">
+      <a href="../technology/team.html">技术创新</a>
+      <div class="nav-dropdown">
+        <a href="../technology/team.html">专家团队</a>
+        <a href="../technology/honors.html">荣誉资质</a>
+      </div>
+    </div>
+    <div class="nav-item active" data-page="about">
+      <a href="../about/index.html">走进时科</a>
+    </div>
+    <div class="nav-item" data-page="news">
+      <a href="../news/index.html">新闻中心</a>
+      <div class="nav-dropdown">
+        <a href="../news/company.html">集团新闻</a>
+        <a href="../news/industry.html">行业资讯</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="responsibility">
+      <a href="../responsibility/sustainability.html">社会责任</a>
+      <div class="nav-dropdown">
+        <a href="../responsibility/sustainability.html">可持续发展</a>
+        <a href="../responsibility/community.html">社会公益</a>
+      </div>
+    </div>
+    <div class="nav-item" data-page="contact">
+      <a href="../contact/index.html">联系我们</a>
+    </div>
+  </div>
+  <div class="lang"><a href="../../about/index.html" style="color:var(--ink-dim); text-decoration:none;">EN</a> · <span class="on">中文</span></div>
+  <button class="nav-toggle" id="nav-toggle">菜单</button>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow">走进时科</div>
+    <h1 class="page-title">2011 年成立 · 推动<em>循环经济产业化</em></h1>
+    <p class="page-lede">时科生物科技（上海）有限公司是国家高新技术企业，企业定位于"循环经济服务商"。以新技术、新装备、新产品、新模式解决资源环境问题，推动产业化。</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="grid-2" style="gap: 80px; align-items: start;">
+      <div class="image-placeholder" style="aspect-ratio: 4 / 5; position:relative;"><img src="https://images.unsplash.com/photo-1545893835-abaa50cbe628?auto=format&fit=crop&w=900&q=80" alt="总部" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"></div>
+      <div>
+        <div class="eyebrow">集团简介</div>
+        <h2 style="font-weight: 300; font-size: clamp(28px, 3.5vw, 44px); line-height: 1.3; margin-bottom: 24px;">核心业务覆盖<em>四大领域</em></h2>
+        <p style="color: var(--ink-dim); line-height: 1.8; font-size: 16px; margin-bottom: 16px;">循环经济项目 EPC 服务 · 有机废弃物资源化利用 · 新型肥料开发及应用 · 土壤改良与修复。</p>
+        <p style="color: var(--ink-dim); line-height: 1.8; font-size: 16px; margin-bottom: 16px;">截至 2025 年 12 月，时科约为 1 亿+人口提供循环经济服务。以上海为起点，我们正在全球范围内拓展业务，携手更多国家和地区共同释放有机废弃物资源化利用的全部潜力。</p>
+        <p style="color: var(--ink-dim); line-height: 1.8; font-size: 16px;">我们的工作直接服务于可持续农业、乡村振兴及固碳减排——同时支持国家可持续发展目标与国际气候承诺。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">发展历程</div>
+      <h2>十四年<em>循环经济</em>里程碑</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item"><div class="year">2011</div><div><h3>创立于上海</h3><p>时科生物科技成立，聚焦农业废弃物资源化利用及土壤改良核心业务。</p></div></div><div class="timeline-item"><div class="year">2014</div><div><h3>首条工业热解产线</h3><p>金山研发基地首条自研连续式热解装备投产调试。</p></div></div><div class="timeline-item"><div class="year">2017</div><div><h3>国家高新技术企业</h3><p>正式获科技部认定为国家高新技术企业。</p></div></div><div class="timeline-item"><div class="year">2019</div><div><h3>金山示范基地</h3><p>金山农业循环经济示范基地揭牌，年处理能力 10 万吨。</p></div></div><div class="timeline-item"><div class="year">2021</div><div><h3>贵州烟草 BOT</h3><p>50 亩 BOT 项目启动，年处理烟秆 60 万吨，覆盖 100 万亩次烟田。</p></div></div><div class="timeline-item"><div class="year">2023</div><div><h3>越南 EPC 标杆</h3><p>交付东南亚首个循环经济全产业链 EPC 项目。</p></div></div><div class="timeline-item"><div class="year">2025</div><div><h3>全球拓展</h3><p>累计服务超 1 亿人口。持续拓展东南亚及全球合作网络。</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="section" style="text-align: center; background: var(--bg-2);">
+  <div class="section-inner">
+    <h2 style="font-weight: 300; font-size: clamp(28px, 3.5vw, 44px); line-height: 1.15; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto;">有兴趣与时科合作？</h2>
+    <p style="color: var(--ink-dim); max-width: 520px; margin: 0 auto 32px; font-size: 15px; line-height: 1.6;">无论您是政府合作伙伴、企业客户还是潜在协作方——我们都欢迎您的来访。</p>
+    <a href="../contact/index.html" class="btn primary">联系我们 <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="logo" style="margin-bottom: 20px;">
+        <div class="logo-mark"></div>
+        <span>时科 SEEK</span>
+      </div>
+      <p>循环经济服务商。自2011年起，致力于以新技术、新装备、新产品、新模式推动循环经济产业化，服务农业高质量绿色发展。</p>
+      <p style="margin-top: 16px; color: var(--ink-soft); font-size: 12px;">
+        公司总部：上海市闵行区向阳路1289号C幢3F
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>解决方案</h4>
+      <ul>
+        <li><a href="../solution/epc.html">循环经济EPC服务</a></li>
+        <li><a href="../solution/pyrolysis.html">SEEK智能热解成套装备</a></li>
+        <li><a href="../solution/fertilizer.html">SEEK智能肥料成套装备</a></li>
+        <li><a href="../solution/soil.html">土壤改良与修复</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>公司</h4>
+      <ul>
+        <li><a href="../about/index.html">走进时科</a></li>
+        <li><a href="../technology/team.html">专家团队</a></li>
+        <li><a href="../news/index.html">新闻中心</a></li>
+        <li><a href="../responsibility/sustainability.html">可持续发展</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>联系我们</h4>
+      <ul>
+        <li><a href="tel:4009937600">400-993-7600</a></li>
+        <li><a href="mailto:info@seeksino.com">info@seeksino.com</a></li>
+        <li><a href="../contact/cooperation.html">项目合作</a></li>
+        <li><a href="../contact/faq.html">Q&amp;A</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2019-2026 时科生物科技（上海）有限公司</div>
+    <div class="mark">● 循环经济服务商</div>
+  </div>
+</footer>
+
+<script src="../../assets/site.js"></script>
+
+</body>
+</html>
